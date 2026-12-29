@@ -13,7 +13,7 @@
 
 | Дата | Проект | Платформа / Тип | Ключевые техники | Статус |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12 | [Mislabeled MalwareBazaar Sample (`Amadey` tag → `GProxy` Chrome Cookie Extractor)](./malware-analysis/2026-12-gproxy-amadey-tag/README.md) | Windows PE32 (x86) | Ручная распаковка битого UPX (`ESP Trick`, `x32dbg` + `Scylla`), анализ энтропии (`DIE`), статика в `IDA` (`XREF`/thunk, `F5`), разбор DPAPI (`CryptUnprotectData`) и SQLite-модуля извлечения Google-кук Chrome | Часть 1 (Unpacking + Static) готова; динамика в работе |
+| 2026-12 | [Mislabeled MalwareBazaar Sample (`Amadey` tag → `GProxy` Chrome Cookie Extractor)](./malware-analysis/2026-12-gproxy-amadey-tag/README.md) | Windows PE32 (x86) | Ручная распаковка битого UPX (`ESP Trick`, `x32dbg` + `Scylla`), энтропия (`DIE`), статика в `IDA` (`XREF`/thunk, `F5`, DPAPI + SQLite Chrome Cookies), динамика в `Procmon` (`update.bat → cmd → PowerShell -Verb RunAs`) | Статика + динамика готовы |
 
 ### 2. Crackmes & Challenges (`crackmes-and-challenges/`)
 Учебные бинари и задачи на отработку конкретных техник (антиотладка, патчинг, шифры).
@@ -21,6 +21,7 @@
 | Проект | Платформа | Ключевые техники | Артефакты |
 | :--- | :--- | :--- | :--- |
 | [PEB Anti-Debug & XOR PIN CrackMe (`2.2.exe`)](./crackmes-and-challenges/01-peb-antidebug-x64/README.md) | Windows PE64 (x64) | Обход `PEB.BeingDebugged` (`gs:[60h]+2`) патчингом в `x64dbg`, восстановление XOR-ключа `0x5A`, поиск утечки флага в `.rdata` | Отчёт + учебный бинарь |
+| [MalwareTech `shellcode1` & `shellcode2`](./crackmes-and-challenges/02-malwaretech-shellcode1-2/README.md) | Windows PE64 (x64) | RWX-шеллкод (`VirtualAlloc` + `ROL 5`), живая отладка в `x64dbg`, чистый x64 асм без `F5`, динамический резолв API (`LoadLibraryA`/`GetProcAddress`), stack strings, чтение собственного DOS Stub как XOR-ключа | Отчёт + скриншоты |
 
 ### 3. Firmware & Embedded (`firmware-embedded/`)
 Исследование прошивок и проприетарных модулей сетевого оборудования.
